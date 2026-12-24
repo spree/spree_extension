@@ -6,7 +6,9 @@ require 'dotenv/load'
 require File.expand_path('../dummy/config/environment.rb', __FILE__)
 
 require 'spree_dev_tools/rspec/spec_helper'
-require '<%= file_name %>/factories'
+# Spree's own products, orders and customers, for specs that call
+# `use_record_fixtures`: spree_products(:shirt), spree_orders(:placed).
+require 'spree/testing_support/record_fixtures'
 
 # Requires supporting ruby files with custom matchers and macros, etc,
 # in spec/support/ and its subdirectories.

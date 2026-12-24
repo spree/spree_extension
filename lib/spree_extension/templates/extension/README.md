@@ -59,12 +59,7 @@ To develop against a local checkout of Spree, point `SPREE_PATH` at the `spree` 
 SPREE_PATH=../spree/spree bundle update
 ```
 
-When testing your applications integration with this extension you may use it's factories.
-Simply add this require statement to your spec_helper:
-
-```ruby
-require '<%= file_name %>/factories'
-```
+Specs take Spree's own records from its fixtures: call `use_record_fixtures` in the outermost `describe`, then read `spree_products(:shirt)` or `spree_orders(:placed)`. Create your extension's records with `create!`.
 
 ## Releasing a new version
 
